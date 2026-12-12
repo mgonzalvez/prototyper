@@ -12,18 +12,22 @@
       const theme = saved || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
       document.documentElement.dataset.theme = theme;
       document.documentElement.style.colorScheme = theme;
+      const meta = document.getElementById("theme-color");
+      if (meta) meta.content = theme === "dark" ? "#090b10" : "#f4f7fb";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Card-content fonts (exported card typography), not chrome: Manrope + Cormorant Garamond -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260726-1">
+  <link rel="stylesheet" href="styles.css?v=20261211">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="app-header">
     <div class="header-inner">
       <a class="brand" href="#" aria-label="Card Prototyper home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="17" rx="3"/><path d="M8 7h4M8 11h4M8 15h3M16 8l4-2v12l-4-2"/></svg></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="12" height="17" rx="3"/><path d="M8 7h4M8 11h4M8 15h3M16 8l4-2v12l-4-2"/></svg></span>
         <span class="brand-copy"><strong>Card Prototyper</strong><small>Build playable card ideas in minutes</small></span>
       </a>
       <div class="header-actions">
@@ -46,7 +50,7 @@
     </div>
   </header>
 
-  <main class="editor-shell">
+  <main class="editor-shell" id="main-content">
     <aside class="tool-rail" aria-label="Editor tools">
       <button class="rail-button active" data-drawer="add" type="button"><span>＋</span>Add</button>
       <button class="rail-button" data-drawer="assets" type="button"><span>◇</span>Assets</button>
@@ -59,7 +63,7 @@
 
     <aside id="drawer" class="drawer">
       <section class="drawer-view" data-view="add">
-        <div class="drawer-heading"><p>Build your card</p><h1>Add an element</h1></div>
+        <div class="drawer-heading"><h1>Add an element</h1></div>
         <p class="drawer-copy">Choose a component, then click or drag on the card to place it.</p>
         <div class="component-list">
           <button class="component-card" data-add-type="title"><span class="component-preview title-preview">Aa</span><b>Title</b><small>Card names and headings</small></button>
@@ -72,7 +76,7 @@
       </section>
 
       <section class="drawer-view" data-view="assets" hidden>
-        <div class="drawer-heading"><p>Fractal Symbols</p><h1>Choose artwork <span id="icon-count" class="count-pill">327</span></h1></div>
+        <div class="drawer-heading"><h1>Choose artwork <span id="icon-count" class="count-pill">327</span></h1></div>
         <label class="search-field"><span>⌕</span><input id="asset-search" type="search" placeholder="Search symbols" autocomplete="off"></label>
         <div id="category-chips" class="category-chips"></div>
         <div id="asset-grid" class="asset-grid"></div>
@@ -86,19 +90,19 @@
       </section>
 
       <section class="drawer-view" data-view="cards" hidden>
-        <div class="drawer-heading"><p>Project cards</p><h1>Your cards</h1></div>
+        <div class="drawer-heading"><h1>Your cards</h1></div>
         <button id="new-card-btn" class="primary-button wide" type="button">＋ New card from template</button>
         <div id="cards-list" class="cards-list"></div>
       </section>
 
       <section class="drawer-view" data-view="layers" hidden>
-        <div class="drawer-heading"><p>Stack order</p><h1>Layers</h1></div>
+        <div class="drawer-heading"><h1>Layers</h1></div>
         <p class="drawer-copy">Drag layers to reorder, or use the arrow controls.</p>
         <div id="layers-list" class="layers-list"></div>
       </section>
 
       <section class="drawer-view" data-view="project" hidden>
-        <div class="drawer-heading"><p>Project</p><h1>Card settings</h1></div>
+        <div class="drawer-heading"><h1>Card settings</h1></div>
         <label class="field"><span>Card name</span><input id="card-name" type="text" maxlength="80"></label>
         <label class="field"><span>Card size</span><select id="card-size"><option value="poker">Poker · 2.5 × 3.5 in</option><option value="tarot">Tarot · 2.75 × 4.75 in</option><option value="mini">Mini · 1.75 × 2.5 in</option><option value="custom">Custom</option></select></label>
         <div id="custom-size" class="field-grid" hidden>
@@ -117,7 +121,7 @@
       </section>
 
       <section class="drawer-view" data-view="export" hidden>
-        <div class="drawer-heading"><p>Preview and print</p><h1>Export</h1></div>
+        <div class="drawer-heading"><h1>Export</h1></div>
         <label class="field"><span>Scope</span><select id="export-scope"><option value="active">Active card</option><option value="all">All cards</option></select></label>
         <button id="preview-btn" class="secondary-button wide" type="button">Preview card</button>
         <button id="png-btn" class="primary-button wide" type="button">Export PNG</button>
@@ -211,7 +215,7 @@
   <footer class="site-footer"><p>Your designs stay in this browser. Save JSON for a portable project file.</p><p>Icons from <a href="https://fractalsymbols.com" target="_blank" rel="noreferrer">Fractal Symbols</a> by Felix Thalin, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p></footer>
 
   <dialog id="template-dialog" class="app-dialog">
-    <div class="dialog-heading"><div><p>Start with confidence</p><h2>Choose a card layout</h2></div><button class="icon-button" data-close-dialog="template-dialog">×</button></div>
+    <div class="dialog-heading"><div><h2>Choose a card layout</h2></div><button class="icon-button" data-close-dialog="template-dialog">×</button></div>
     <p>Every template is fully editable. Pick the structure closest to your idea.</p>
     <div class="template-grid">
       <button data-template="ability"><span class="template-art ability-art"><i></i><i></i><i></i></span><b>Ability</b><small>Artwork, rules, and cost</small></button>
@@ -223,18 +227,18 @@
   </dialog>
 
   <dialog id="restore-dialog" class="app-dialog small-dialog"><h2>Continue where you left off?</h2><p>A recoverable draft was found in this browser.</p><div class="dialog-actions"><button id="discard-draft" class="secondary-button">Discard</button><button id="restore-draft" class="primary-button">Restore draft</button></div></dialog>
-  <dialog id="license-dialog" class="app-dialog small-dialog"><div class="dialog-heading"><div><p>Icon artwork license</p><h2>Free to use with attribution</h2></div><button class="icon-button" data-close-dialog="license-dialog">×</button></div><p>You may share, adapt, and use Fractal Symbols commercially or noncommercially under CC BY 4.0.</p><div class="license-credit"><b>Suggested credit</b><code>Fractal Symbols by Felix Thalin · fractalsymbols.com · CC BY 4.0</code></div><a class="primary-button link-button" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">Read the license</a></dialog>
+  <dialog id="license-dialog" class="app-dialog small-dialog"><div class="dialog-heading"><div><h2>Free to use with attribution</h2></div><button class="icon-button" data-close-dialog="license-dialog">×</button></div><p>You may share, adapt, and use Fractal Symbols commercially or noncommercially under CC BY 4.0.</p><div class="license-credit"><b>Suggested credit</b><code>Fractal Symbols by Felix Thalin · fractalsymbols.com · CC BY 4.0</code></div><a class="primary-button link-button" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">Read the license</a></dialog>
 
   <div id="tutorial-layer" class="tutorial-layer" hidden><div id="tutorial-spotlight" class="tutorial-spotlight"></div><section id="tutorial-callout" class="tutorial-callout"><p id="tutorial-progress"></p><h2 id="tutorial-title"></h2><p id="tutorial-copy"></p><div class="tutorial-actions"><button id="tutorial-skip" class="text-button">Exit</button><div><button id="tutorial-back" class="secondary-button">Back</button><button id="tutorial-next" class="primary-button">Next</button></div></div></section></div>
 
-  <dialog id="preview-dialog" class="app-dialog preview-dialog"><div class="dialog-heading"><div><p>Export preview</p><h2 id="preview-title">Card preview</h2></div><button class="icon-button" data-close-dialog="preview-dialog">×</button></div><div class="preview-wrap"><img id="preview-image" alt="Rendered card preview"></div><div class="dialog-actions"><button id="preview-download" class="primary-button">Download PNG</button></div></dialog>
+  <dialog id="preview-dialog" class="app-dialog preview-dialog"><div class="dialog-heading"><div><h2 id="preview-title">Card preview</h2></div><button class="icon-button" data-close-dialog="preview-dialog">×</button></div><div class="preview-wrap"><img id="preview-image" alt="Rendered card preview"></div><div class="dialog-actions"><button id="preview-download" class="primary-button">Download PNG</button></div></dialog>
 
   <div id="toast-region" class="toast-region" aria-live="polite"></div>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="editor-core.js"></script>
   <script src="icon-manifest.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261211"></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e42a535ee3274b5daaa809c5231225df"}'></script>
 </body>
 </html>

@@ -413,7 +413,7 @@
     categories.forEach((category)=>{const button=document.createElement("button");button.textContent=category;button.classList.toggle("active",state.assetCategory===category);button.onclick=()=>{state.assetCategory=category;renderAssetLibrary();};els.categoryChips.append(button);});
     const query=state.assetQuery.toLowerCase();const filtered=icons.filter((icon)=>(state.assetCategory==="All"||icon.category===state.assetCategory)&&(!query||`${icon.name} ${icon.category}`.toLowerCase().includes(query)));
     els.iconCount.textContent=String(filtered.length);els.assetGrid.replaceChildren();els.assetEmpty.hidden=filtered.length>0;
-    filtered.forEach((icon)=>{const button=document.createElement("button");button.className="asset-card";button.title=`${icon.name} · ${icon.category}`;const image=document.createElement("img");image.src=encodeURI(icon.thumbnail);image.alt=icon.name;button.append(image);button.onclick=()=>chooseAsset(icon);els.assetGrid.append(button);});
+    filtered.forEach((icon)=>{const button=document.createElement("button");button.className="asset-card";button.title=`${icon.name} · ${icon.category}`;const image=document.createElement("img");image.src=encodeURI(icon.thumbnail);image.alt=icon.name;image.width=52;image.height=52;button.append(image);button.onclick=()=>chooseAsset(icon);els.assetGrid.append(button);});
   }
   async function chooseAsset(icon) {
     let tile=selectedTile();

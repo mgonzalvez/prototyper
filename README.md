@@ -15,7 +15,7 @@ Martin's Card Prototyper is a static browser editor for quickly building tableto
 - PNG/JPG upload support with 2.5 MB and 3000 × 3000 validation.
 - IndexedDB draft recovery plus portable version-3 JSON project files.
 - PNG preview/export and tiled PDF export for US Letter or A4, including cut guides and Fractal Symbols attribution when needed.
-- Shared blue/violet PnP-tools header, light/dark themes, Related Sites menu, responsive desktop/tablet editing, and mobile-friendly access.
+- Shared denim-blue PnP-tools header, light/dark themes, Related Sites menu, responsive desktop/tablet editing, and mobile-friendly access.
 
 ## Components
 

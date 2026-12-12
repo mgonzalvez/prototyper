@@ -14,6 +14,58 @@ Static browser app with no package manager or build step:
 
 Runtime dependencies and Google Fonts load from CDNs. Local browser use normally needs network access for those resources.
 
+## Design standard (adopted 2026-12-11)
+
+- Prototyper adopts the Gonzhome PnP Design Standard (portfolio root
+  `DESIGN-STANDARD.md`; reference implementation `card_extractor/`). The
+  stylesheet was minified and ran an older token generation (`--text`/`--border`,
+  `--accent2` violet, `#1769ff` accent, translucent panel blur, hover-lift,
+  weight 800); it is now a readable one-declaration-per-line file carrying the
+  canonical denim-blue token block verbatim (light + dark, no site additions).
+- **Prettifying the minified CSS was verified pixel-identical** before any
+  visual change (headless screenshot diff = 0); keep that habit when touching
+  the stylesheet.
+- De-glass: editor panels (tool-rail, drawer, workspace, inspector) are
+  opaque; blur survives only on the sticky app header (family-allowed).
+  The decorative body gradient grid is removed; body background is flat
+  `--bg`. Dialog `::backdrop` blur removed.
+- The canvas viewport is the functional editing stage: `--stage` background
+  with the standard 24px `--stage-grid`. Selection chrome (selection box,
+  handles, rotate stem, placement ghost, safe-area dash, contenteditable
+  outline, icon badge fallback) uses `--accent` instead of hardcoded
+  `#1769ff`, so it themes correctly in dark mode.
+- No hover-lift (primary button, component cards, template tiles); gradients
+  flattened to `--accent-solid` (primary button, component preview, category
+  chip active) or flat content colors (brand mark → `--accent-soft`,
+  template-art mockups → flat `#e9eefb`/`#2c4470`/`#f5ead2` — card-paper
+  mockup colors, intentionally hardcoded like the white card stage).
+- Typography: system `--font` stack for chrome; **Google Fonts (Manrope +
+  Cormorant Garamond) stay — they are card-content fonts used by the font
+  picker and exported card typography, not chrome** (comment in `index.html`
+  marks this). Weights 600/700 only; tracking within −0.025em; mono readouts
+  on `.zoom-readout`, `.active-card-title span` (dimensions), `.range-val`,
+  `.count-pill`, `#element-kind`, and `#tutorial-progress`.
+- Eyebrow sweep: the decorative accent kickers above drawer/dialog headings
+  were removed from markup (family pattern: plain headings). Functional
+  dynamic labels stay and are styled as mono readouts: `#element-kind`
+  (selected element type) and `#tutorial-progress` (step counter) — the
+  gonzhome `.section-number` exception applies.
+- Stale-CSS resilience: the brand-mark SVG carries intrinsic size +
+  fill/stroke attributes; the 327 generated asset thumbnails get
+  `width`/`height` 52 in `app.js`. Keep both when editing those templates —
+  unsized SVGs/imgs render as huge shapes without CSS.
+- Accessibility: skip link → `#main-content` (scroll-margin-top), theme-color
+  meta synced in the head bootstrap (was only synced on toggle), forced-colors
+  fallback, `touch-action: manipulation`, `pointer: coarse` 44px targets for
+  dense editor controls (compact buttons, mini-actions, segmented),
+  safe-area header/footer insets. `.status` and `#toast-region` already had
+  `aria-live`.
+- Asset links are versioned (`?v=20261211`): `styles.css` and `app.js` bump
+  together when tokens/markup change; `editor-core.js`/`icon-manifest.js`
+  are unversioned and unchanged by the adoption.
+- Tests: `node --test tests/editor-core.test.js` (6 tests; note the glob
+  form `node --test tests/` misbehaves on this Node version — name the file).
+
 ## Running and verification
 
 ```bash
